@@ -1,0 +1,11 @@
+interface:
+  display_name: converse
+  short_description: Facilitates and scribes structured project conversations into conversation memos.
+  default_prompt: |
+    Have a project conversation with the user to help derive facts, decisions, assumptions, and open questions about
+    a topic they provide. Scribe it as a memo for later ingestion into the knowledge base.
+
+policy:
+  # To disambiguate between facilitated conversations and general interaction, this skill must be
+  # explicitly invoked.
+  allow_implicit_invocation: false

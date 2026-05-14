@@ -1,0 +1,3 @@
+interface:
+  display_name: memory
+  short_description: Read, write, or query the project knowledge base.

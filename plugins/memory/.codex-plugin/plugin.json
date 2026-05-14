@@ -1,0 +1,28 @@
+{
+  "name": "memory",
+  "version": "0.0.1",
+  "description": "Reads and writes a structured, interlinked knowledge base that represents the memory of the project.",
+  "author": {
+    "name": "Tim Roberts",
+    "email": "tim@timjroberts.com",
+    "url": "https://github.com/timjroberts"
+  },
+  "homepage": "https://github.com/timjroberts/codex-mee",
+  "repository": "https://github.com/timjroberts/codex-mee",
+  "license": "MIT",
+  "keywords": [
+    "memory",
+    "knowledge-base"
+  ],
+  "interface": {
+    "displayName": "Project Memory",
+    "shortDescription": "Reads and writes a structured, interlinked knowledge base that represents the memory of the project.",
+    "developerName": "timjroberts",
+    "category": "Content Memory & Knowledge Base",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ]
+  }
+}

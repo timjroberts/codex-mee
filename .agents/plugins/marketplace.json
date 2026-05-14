@@ -1,0 +1,21 @@
+{
+  "name": "codex-mee",
+  "interface": {
+    "displayName": "Modern Engineering Execution ('MEE') for Codex"
+  },
+  "plugins": [
+    {
+      "name": "memory",
+      "source": {
+        "source": "local",
+        "path": "./plugins/memory"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Content Memory & Knowledge Base",
+      "description": "Reads and writes a structured, interlinked knowledge base that represents the memory of the project."
+    }
+  ]
+}
