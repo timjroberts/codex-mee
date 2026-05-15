@@ -1,12 +1,17 @@
+---
+participants:
+  - [userid]
+  - ai
+status: draft
+---
 # [Conversation Title]
 
 **Date**: YYYY-MM-DD  
 **Participants**: [username], AI agent  
-**Status**: Draft source memo derived from conversation  
 
 ## Summary
 
-Write a short summary of the durable knowledge produced by the conversation.
+Write a short summary of the durable knowledge produced by the conversation. No more than 5 paragraphs.
 
 ## Assumptions
 

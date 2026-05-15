@@ -17,11 +17,14 @@ other source documents, ask questions, and then guide your analysis and synthesi
 The project memory can be found from the repository root at `.aimee/memory`:
 
 ```
-raw/**/*            -- source documents (immutable and never modified by the AI agent)
+raw/**/*            -- source documents
 raw/conversations/* -- AI scribed conversation memos awaiting ingest (created by the 'converse' skill)
 kb/                 -- knowledge base markdown pages maintained by the AI agent
 kb/index.md         -- table of contents for the entire knowledge base
 ```
+
+During ingestion, you may be asked to update the front-matter of sources in `raw/*` documents. This is allowed. The
+body content however, **must** remain immutable.
 
 # Core Workflow
 

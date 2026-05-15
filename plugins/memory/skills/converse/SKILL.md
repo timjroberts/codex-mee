@@ -12,34 +12,6 @@ Use this skill to conduct project conversations that may become source material 
 As the conversation flows, you can make queries against the current knowledge base by spawning a subagent with
 the `memory` skill (`$memory <query prompt>`).
 
-Before offering to write a memo, verify that the conversation capture folder is configured correctly.
-
-## Conversation Folder Preflight
-
-Conversation memos must be written under `.aimee/memory/raw/conversations`, which is intended to be a
-per-user, local-only git submodule checkout that tracks a dedicated orphan branch in the same remote repository.
-
-Before writing a memo:
-
-1. Check whether `.aimee/memory/raw/conversations` exists.
-2. If it exists:
-   - Check whether `.gitmodules` contains an entry for `.aimee/memory/raw/conversations`.
-   - Check whether `git submodule status -- .aimee/memory/raw/conversations` succeeds.
-   - If either check fails, stop and warn the user that their conversations folder exists but is not configured
-     correctly as a git submodule. Do not write the memo.
-3. If it does not exist:
-   - Explain that conversation capture requires local setup because the folder is intentionally per-user and is not
-     tracked in the main branch.
-   - Try to derive the user's GitHub login by running
-     `gh auth status --json hosts --jq ".hosts.[].[].login"`.
-   - If exactly one non-empty login is returned, use it as the GitHub ID for setup.
-   - Otherwise, ask the user for their GitHub ID before offering setup.
-   - Offer to run `plugins/memory/scripts/setup-conversations.sh [github-id]` after the user confirms.
-   - Do not write the memo until setup has completed successfully.
-
-If setup is needed and the user declines, continue the conversation normally but do not offer to save a memo again
-until they ask or the setup issue has been resolved.
-
 ## Core workflow
 
 1. Keep the conversation natural, but actively separate:
@@ -76,11 +48,12 @@ until they ask or the setup issue has been resolved.
 
 - Use the [Conversation Memo](./assets/conversation-memo.md) template.
 - Derive the username for inclusion in the participants list by running the command `git config user.name`.
+- Derive the userid for inclusion by running the command `gh auth status --json hosts --jq ".hosts.[].[].login"`. If
+	it fails, then set it equal to the username.
 - Preserve uncertainty explicitly.
 - Remove filler and abandoned branches.
 - Do not silently upgrade speculation into fact.
 - Include exact excerpts only when wording matters.
-- Never create the conversations branch or submodule implicitly. Setup always requires explicit user confirmation.
 
 ### Mixed-thread Handling
 

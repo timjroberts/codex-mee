@@ -24,7 +24,7 @@ If a statement has no supporting source yet, mark it clearly as needing verifica
 
 Examples:
 
-`The ultimate question of Life, the Universe, and Everything, is 42. (source: deep-thought/51ea2fc/2026-05-08-ultimate-question.md)`
+`The ultimate question of Life, the Universe, and Everything, is 42. (source: conversations/2026-05-08-ultimate-question.md)`
 
 `A towel is considered the most massively useful item an interstellar hitchhiker can carry, serving both immense practical and psychological value. It is essential for survival across the galaxy, from providing warmth on cold moons to serving as a weapon or signaling for help. (source: guides/hitch-hikers-guide.pdf)`
 
