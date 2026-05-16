@@ -14,7 +14,7 @@ other source documents, ask questions, and then guide your analysis and synthesi
 
 ## Folder Structure
 
-The project memory can be found from the repository root at `.aimee/memory`:
+The project memory can be found from the repository root at `.memory`:
 
 ```
 raw/**/*            -- source documents
@@ -40,9 +40,9 @@ Route the user's message using these rules:
 
 Bootstrap behavior:
 
-- If `.aimee/memory/kb/index.md` is missing during `ingest`, create it from the
+- If `.memory/kb/index.md` is missing during `ingest`, create it from the
   [Index](assets/index.md) template before updating the knowledge base.
-- If `.aimee/memory/kb/index.md` is missing during `query` or `lint`, explain that the knowledge base has not
+- If `.memory/kb/index.md` is missing during `query` or `lint`, explain that the knowledge base has not
   been initialized yet and stop.
 
 Use the following routing table on `mode` to determine which instructions to follow:

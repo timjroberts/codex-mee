@@ -25,10 +25,10 @@ the `memory` skill (`$memory <query prompt>`).
    `This thread now contains material that would be useful as part of the project knowledge base. Do you want me to write a conversation memo?`
 
 3. Only write a memo after the user confirms.
-4. Save the memo under `.aimee/memory/raw/conversations/YYYY-MM-DD-short-topic.md` from the repository root.
+4. Save the memo under `.memory/raw/conversations/YYYY-MM-DD-short-topic.md` from the repository root.
 5. Stop after creating the memo.
 
-**Important:** Do not create or update any file in `.aimee/memory/kb/` as part of this skill.
+**Important:** Do not create or update any file in `.memory/kb/` as part of this skill.
 
 ### When to Suggest Capture
 
