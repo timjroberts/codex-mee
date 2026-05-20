@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:shape",
+  "title": "A 'shape' definition for a Container or Component.",
+  "description": "Describes a 'shape.json' file (one per-container or component) that describes its 'shape' and constraints in a language and platform neutral way.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "imports": {
+      "description": "A map of imported type name to spec paths (paths that contain a 'shape.json' file and relative to the root 'spec' folder).",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/ImportDef"
+      }
+    },
+    "types": {
+      "description": "The types owned by this Container or Component.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/TypeDef"
+      }
+    },
+    "functions": {
+      "type": "object",
+      "description": "Free functions that are attached to this Container or Component.",
+      "additionalProperties": { "$ref": "#/$defs/FnDef" }
+    }
+  },
+
+  "$defs": {
+    "ImportDef": {
+      "oneOf": [
+        { "type": "string" },
+        {
+          "type": "object",
+          "properties": {
+            "path": { "type": "string" },
+            "import": { "type": "string" }
+          },
+          "required": [ "path", "import" ]
+        }
+      ]
+    },
+
+    "TypeDef": {
+      "oneOf": [
+        { "$ref": "#/$defs/ReferenceTypeDef" },
+        { "$ref": "#/$defs/ValueTypeDef" },
+        { "$ref": "#/$defs/ErrorTypeDef" }
+      ]
+    },
+
+    "ReferenceTypeDef": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "A type definition.",
+      "properties": {
+        "fields": {
+          "type": "object",
+          "description": "A map of field name to 'FieldOrParameterDef' describing fields and their types.",
+          "additionalProperties": { "$ref": "#/$defs/FieldOrParameterDef" }
+        },
+        "methods": {
+          "type": "object",
+          "description": "A map of method name to 'FnDef' describing the methods attached to the type.",
+          "additionalProperties": { "$ref": "#/$defs/FnDef" }
+        }
+      },
+      "required": [ "fields", "methods" ]
+    },
+
+    "ValueTypeDef": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "A type definition that adopts value (rather than reference) semantics for equality.",
+      "properties": {
+        "kind": { "const": "record" },
+        "fields": {
+          "type": "object",
+          "description": "A map of field name to 'FieldOrParameterDef' describing fields and their types.",
+          "additionalProperties": { "$ref": "#/$defs/FieldOrParameterDef" }
+        },
+        "methods": {
+          "type": "object",
+          "description": "A map of method name to 'FnDef' describing the methods attached to the record type.",
+          "additionalProperties": { "$ref": "#/$defs/FnDef" }
+        }
+      },
+      "required": [ "kind", "fields" ]
+    },
+
+    "ErrorTypeDef": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "A type definition that represents an error.",
+      "properties": {
+        "kind": { "const": "error" },
+        "fields": {
+          "type": "object",
+          "description": "A map of field name to 'FieldOrParameterDef' describing fields and their types.",
+          "additionalProperties": { "$ref": "#/$defs/FieldOrParameterDef" }
+        },
+        "methods": {
+          "type": "object",
+          "description": "A map of method name to 'FnDef' describing the methods attached to the error type.",
+          "additionalProperties": { "$ref": "#/$defs/FnDef" }
+        }
+      },
+      "required": [ "kind" ]
+    },
+
+    "FieldOrParameterDef": {
+      "oneOf": [
+        { "type": "string" },
+        {
+          "type": "object",
+          "properties": {
+            "optional": { "const": true, "description": "The field is optional." },
+            "type": { "$ref": "#/$defs/TypeRef" }
+          },
+          "required": [ "optional", "type" ]
+        }
+      ]
+    },
+
+    "FnDef": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "parameters": {
+          "type": "object",
+          "description": "The named parameters and their types.",
+          "additionalProperties": { "$ref": "#/$defs/FieldOrParameterDef" }
+        },
+        "returns": { "$ref": "#/$defs/TypeRef", "description": "The type returned from this function." },
+        "throws": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1,
+          "description": "The error types that may be raised by this function."
+        }
+      }
+    },
+
+    "TypeRef": {
+      "oneOf": [
+        {
+          "type": "string",
+          "description": "A named type. Either a built in scalar type, or a user-defined type (in this 'shape.json' file, or imported)."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": { "$ref": "#/$defs/TypeRef" },
+            "nullable": { "type": "boolean", "description": "" },
+            "list": { "type": "boolean" }
+          },
+          "required": [ "type" ]
+        }
+      ]
+    }
+  }
+}
