@@ -1,0 +1,8 @@
+interface:
+  display_name: review
+  short_description: Review MADE plans and generated outputs for conformance and drift.
+  default_prompt: |
+    Review MADE plans, profiles, specs, and generated code for mismatches, regressions, and regeneration risks.
+
+policy:
+  allow_implicit_invocation: true

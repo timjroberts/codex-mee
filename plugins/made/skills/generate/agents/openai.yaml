@@ -1,0 +1,9 @@
+interface:
+  display_name: generate
+  short_description: Drive the MADE generation pipeline from specs and profiles through plan, code, and review.
+  default_prompt: |
+    Take a MADE target unit through the generation pipeline by synthesizing a plan, implementing code from it, and
+    reviewing the result against the originating specs, shapes, and profiles.
+
+policy:
+  allow_implicit_invocation: true

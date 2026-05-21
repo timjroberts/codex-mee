@@ -1,0 +1,30 @@
+{
+  "name": "made",
+  "version": "0.0.1",
+  "description": "Specification-first workflows for Model-Agentic Driven Engineering using a repository-local .made workspace.",
+  "author": {
+    "name": "Tim Roberts",
+    "email": "tim@timjroberts.com",
+    "url": "https://github.com/timjroberts"
+  },
+  "homepage": "https://github.com/timjroberts/codex-mee",
+  "repository": "https://github.com/timjroberts/codex-mee",
+  "license": "MIT",
+  "keywords": [
+    "made",
+    "specification",
+    "code-generation",
+    "agentic-engineering"
+  ],
+  "interface": {
+    "displayName": "MADE",
+    "shortDescription": "Specification-first workflows for Model-Agentic Driven Engineering using a repository-local .made workspace.",
+    "developerName": "timjroberts",
+    "category": "Software Design & Code Generation",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ]
+  }
+}

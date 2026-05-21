@@ -1,0 +1,9 @@
+interface:
+  display_name: made
+  short_description: Drive specification-first software work using a repository-local `.made` workspace.
+  default_prompt: |
+    Help the user define, refine, synthesize, implement, or review software work in a repository-local `.made`
+    workspace using MADE conventions for specs, shapes, profiles, and generation plans.
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,9 @@
+interface:
+  display_name: schedule
+  short_description: Break down MADE work into an execution schedule and resolved profile graph.
+  default_prompt: |
+    Determine the scope, dependency graph, and execution order for a MADE change so the user knows what must be
+    regenerated or handled next.
+
+policy:
+  allow_implicit_invocation: true

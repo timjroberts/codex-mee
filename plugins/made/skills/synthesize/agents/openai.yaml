@@ -1,0 +1,9 @@
+interface:
+  display_name: synthesize
+  short_description: Produce MADE `plan.md` and `outline.md` artifacts from specs, shapes, and profiles.
+  default_prompt: |
+    Synthesize a detailed MADE generation plan and a concise outline for a target unit using its specs, shapes, and
+    resolved profiles.
+
+policy:
+  allow_implicit_invocation: true

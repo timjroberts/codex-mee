@@ -16,6 +16,19 @@
       },
       "category": "Content Memory & Knowledge Base",
       "description": "Reads and writes a structured, interlinked knowledge base that represents the memory of the project."
+    },
+    {
+      "name": "made",
+      "source": {
+        "source": "local",
+        "path": "./plugins/made"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Software Design & Code Generation",
+      "description": "Specification-first workflows for Model-Agentic Driven Engineering using a repository-local .made workspace."
     }
   ]
 }

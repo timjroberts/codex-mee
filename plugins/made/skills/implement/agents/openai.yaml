@@ -1,0 +1,9 @@
+interface:
+  display_name: implement
+  short_description: Generate or update code from MADE plans while preserving spec intent.
+  default_prompt: |
+    Implement or regenerate code for a MADE target unit from its approved plan while keeping it aligned with the
+    underlying specification, shapes, and profiles.
+
+policy:
+  allow_implicit_invocation: true

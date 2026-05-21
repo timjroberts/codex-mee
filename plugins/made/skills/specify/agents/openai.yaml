@@ -1,0 +1,9 @@
+interface:
+  display_name: specify
+  short_description: Refine and elaborate platform-neutral MADE specifications, shapes, and profiles.
+  default_prompt: |
+    Help the user refine or elaborate MADE specifications, shapes, and profiles in a repository-local `.made`
+    workspace so later scheduling and generation can proceed with clear intent and constraints.
+
+policy:
+  allow_implicit_invocation: true
