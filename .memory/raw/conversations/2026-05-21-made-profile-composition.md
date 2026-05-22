@@ -31,6 +31,11 @@ then implemented into a working Node.js + TypeScript package structure. The resu
 generated software system could be produced from a very small platform-neutral specification combined with
 platform-specific profiles.
 
+The conversation continued after the first generation pass with a refinement of the `nodejs_typescript/cli_app`
+profile. That profile now explicitly requires a library `src/index.ts`, a binary entrypoint `src/bin.ts`, and a
+`package.json#bin` mapping to the packed binary output. The `hi` container was then re-synthesized and regenerated to
+match the stronger CLI contract, and the rebuilt package again passed `pnpm build` and `pnpm test`.
+
 ## Assumptions
 
 - The example `.made` directory in the `aimee` repository reflects the intended direction for MADE rather than a
@@ -61,6 +66,13 @@ platform-specific profiles.
   package layout.
 - The generated `aimee` package built successfully with `pnpm build`.
 - The generated `aimee` package tests passed successfully with `pnpm test`.
+- The `nodejs_typescript/cli_app` profile was later updated to define a clearer CLI structure:
+  library implementation in `src/index.ts`, binary entrypoint in `src/bin.ts`, and `package.json#bin` targeting the
+  packed binary output.
+- The `hello-world/hi` container was re-synthesized and regenerated to match that updated CLI profile.
+- The rebuilt `hello-world/hi` package again passed `pnpm build` and `pnpm test`.
+- The packed output layout under `dist/dist/...` is intentional because `publishConfig.directory` points package
+  publishing at the outer `dist` folder.
 
 ## Key Claims
 
@@ -83,6 +95,8 @@ platform-specific profiles.
   plus a higher-level `outline.md`.
 - The combination of a tiny platform-neutral spec and platform-specific profiles is sufficient to generate a working
   software system for the tested example.
+- Profile refinements can be validated by re-synthesizing and regenerating a proving-ground container, rather than
+  reasoning about the profile only in the abstract.
 
 ## Decisions Made
 
@@ -101,6 +115,7 @@ platform-specific profiles.
   file-by-file change instructions.
 - Allow synthesis to ask clarifying questions and suggest specification changes instead of silently compensating for
   underspecified inputs.
+- Treat `nodejs_typescript/cli_app` as a profile that explicitly separates library code from the binary entrypoint.
 
 ## Open Questions
 
@@ -108,8 +123,8 @@ platform-specific profiles.
 - How should profiles declare ownership over specific files, JSON keys, or generated regions within files?
 - How should regeneration interact with handwritten code or intentional local modifications?
 - What should the `scheduling` activity do concretely, and how should it determine regeneration order and scope?
-- What exact CLI conventions should `nodejs_typescript/cli_app` imply, especially around `package.json#bin` and
-  executable entrypoint layout?
+- What additional CLI conventions should `nodejs_typescript/cli_app` imply beyond the now-agreed split between
+  `src/index.ts`, `src/bin.ts`, and `package.json#bin`?
 
 ## Items Needing Verification
 
@@ -147,3 +162,4 @@ platform-specific profiles.
 - "We now have a fully generated software system that came from the combination of a platform neutral specifcation and
   a platform specific profile."
 - "The total size of the specification is 2 lines (+ some metadata)!"
+- "The nested layout under `dist/dist/...` is what becomes packaged and released when we eventually run `pnpm pack`."

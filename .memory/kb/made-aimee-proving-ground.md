@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-05-21
+last_updated: 2026-05-22
 ---
 # MADE Aimee Proving Ground
 
@@ -25,12 +25,26 @@ The proving ground established the following:
 - `plan.md` can drive an implementation pass that creates a working project structure.
 - The generated `aimee` package built successfully with `pnpm build`. (source: conversations/2026-05-21-made-profile-composition.md)
 - The generated `aimee` package tests passed successfully with `pnpm test`. (source: conversations/2026-05-21-made-profile-composition.md)
+- After refining `nodejs_typescript/cli_app`, the `hi` container could be re-synthesized and regenerated to match the
+  stronger CLI contract, and the rebuilt package still passed `pnpm build` and `pnpm test`. (source: conversations/2026-05-21-made-profile-composition.md)
 
 This makes the current MADE design more than a paper workflow: there is now a concrete example showing the end-to-end path from spec plus profiles to generated working code. (source: conversations/2026-05-21-made-profile-composition.md)
 
+## CLI Convention Outcome
+
+The refined `nodejs_typescript/cli_app` profile now expresses a clearer source and packaging contract:
+
+- `src/index.ts` contains library functionality
+- `src/bin.ts` contains the `#!/usr/bin/env node` entrypoint
+- `package.json#bin` points at the packed binary output
+
+The example also established that the nested `dist/dist/...` packed layout is intentional because publishing is rooted
+at the outer `dist` folder via `publishConfig.directory`. (source: conversations/2026-05-21-made-profile-composition.md)
+
 ## Remaining Questions
 
-The exercise also exposed open issues, especially around CLI profile conventions such as `package.json#bin`, executable entrypoint shape, and how much behavior should be stated directly in the spec versus inferred from profiles. (source: conversations/2026-05-21-made-profile-composition.md)
+The exercise still leaves open how much additional CLI behavior should be implied by the profile and how much should
+be stated directly in the spec, especially around arguments and user-facing behavior. (source: conversations/2026-05-21-made-profile-composition.md)
 
 ## Related Pages
 

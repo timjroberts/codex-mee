@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-05-21
+last_updated: 2026-05-22
 ---
 # MADE Generation Pipeline
 
@@ -26,6 +26,23 @@ Synthesis is allowed to ask clarifying questions and suggest changes to specific
 ## Implementation Behavior
 
 Implementation is expected to follow `plan.md` phase by phase, while still treating the specification as authoritative if the plan and spec conflict. (source: conversations/2026-05-21-made-profile-composition.md)
+
+The current proving-ground CLI convention also shows that profile-driven implementation can require regeneration after
+profile refinement. In the `aimee` example, the `hi` container was re-synthesized and regenerated after the
+`nodejs_typescript/cli_app` profile was tightened to require a separate `src/bin.ts` entrypoint and a `bin` mapping
+to packed output. (source: conversations/2026-05-21-made-profile-composition.md)
+
+## CLI Packaging Convention
+
+The current `nodejs_typescript/cli_app` convention separates:
+
+- library implementation in `src/index.ts`
+- command-line entrypoint in `src/bin.ts`
+- `package.json#bin` targeting the packed binary output
+
+In the current `aimee` example, packed outputs appear under `dist/dist/...`, and that is intentional because
+`publishConfig.directory` points publishing at the outer `dist` folder. This means a manifest path such as
+`./dist/esm/bin.js` resolves correctly from the published package root. (source: conversations/2026-05-21-made-profile-composition.md)
 
 ## Related Pages
 
