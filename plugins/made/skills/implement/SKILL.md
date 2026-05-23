@@ -27,8 +27,14 @@ Generate or update code so that it conforms to the plan and remains faithful to 
 - Treat `plan.md` as the detailed execution contract produced by `synthesize`.
 - If the plan conflicts with the spec, treat the spec as authoritative and surface the conflict.
 - Do not introduce ad hoc implementation drift unless the user explicitly approves it.
+- Preserve the specified contracts, but treat unconstrained implementation details as design choices already delegated
+  to synthesis and plan authorship.
+- Default to regeneration thinking: existing generated code may be rewritten, replaced, or structurally reorganized if
+  that is what the plan calls for.
 - Keep generated outputs clearly separated from MADE source artifacts.
 - If a requested code fix belongs in the spec, shape, or profile, update those artifacts first or explain why not.
+- Do not preserve incidental patterns from existing generated code unless they are required by the spec, shape,
+  active profiles, or synthesized plan.
 - Execute the work phase by phase when the plan is structured that way.
 
 ## Verification

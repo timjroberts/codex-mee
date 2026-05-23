@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-05-22
+last_updated: 2026-05-23
 ---
 # MADE Generation Pipeline
 
@@ -8,6 +8,7 @@ The current MADE generation branch is organized as `generate` -> `synthesize` ->
 
 ### Sources
 - conversations/2026-05-21-made-profile-composition.md
+- conversations/2026-05-22-made-specifying-deterministic-tests.md
 
 ---
 
@@ -19,13 +20,21 @@ Synthesis now writes `plan.md` and `outline.md` into `.made/plan`, using a hiera
 
 `outline.md` is the corresponding high-level structural summary of the planned change. (source: conversations/2026-05-21-made-profile-composition.md)
 
+See [MADE Planning Artifacts](./made-planning-artifacts.md) for the current contract of these artifacts and their traceability requirements.
+
 ## Synthesis Behavior
 
 Synthesis is allowed to ask clarifying questions and suggest changes to specifications, shapes, or profiles when the inputs are underspecified or inconsistent. The preferred behavior is to surface these problems explicitly rather than silently compensating for them in the plan. (source: conversations/2026-05-21-made-profile-composition.md)
 
+Synthesis should be framed as regeneration from `spec.md`, `shape.json`, and active profiles. Existing generated code may be inspected for repository conventions or useful implementation ideas, but it is not a source of requirements and must not become an implicit contract. (source: conversations/2026-05-22-made-specifying-deterministic-tests.md)
+
+When behavioral requirements are described in prose without a direct `shape.json` anchor, synthesis and review are expected to preserve stronger traceability so those requirements do not disappear into interpretation. (source: conversations/2026-05-22-made-specifying-deterministic-tests.md)
+
 ## Implementation Behavior
 
 Implementation is expected to follow `plan.md` phase by phase, while still treating the specification as authoritative if the plan and spec conflict. (source: conversations/2026-05-21-made-profile-composition.md)
+
+Implementation should preserve the behavior and constraints described by the spec and active profiles, but does not need to preserve incidental implementation structure from prior generated output. If prior output suggests a reusable pattern worth keeping, that should be promoted into spec or profile guidance rather than carried implicitly. (source: conversations/2026-05-22-made-specifying-deterministic-tests.md)
 
 The current proving-ground CLI convention also shows that profile-driven implementation can require regeneration after
 profile refinement. In the `aimee` example, the `hi` container was re-synthesized and regenerated after the
@@ -48,5 +57,8 @@ In the current `aimee` example, packed outputs appear under `dist/dist/...`, and
 
 - [MADE](./made.md)
 - [MADE Activity Skills](./made-activity-skills.md)
+- [MADE Activities Reference](./made-activities-reference.md)
 - [MADE Profile Composition](./made-profile-composition.md)
+- [MADE Planning Artifacts](./made-planning-artifacts.md)
 - [MADE Aimee Proving Ground](./made-aimee-proving-ground.md)
+- [MADE Specification Contracts](./made-specification-contracts.md)

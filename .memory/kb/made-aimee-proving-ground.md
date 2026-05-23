@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-05-22
+last_updated: 2026-05-23
 ---
 # MADE Aimee Proving Ground
 
@@ -8,12 +8,15 @@ The `aimee` repository served as the first proving ground for the local MADE wor
 
 ### Sources
 - conversations/2026-05-21-made-profile-composition.md
+- conversations/2026-05-22-made-specifying-deterministic-tests.md
 
 ---
 
 ## Example Scope
 
 The example used the `hello-world` software-system spec and its `hi` container spec in `aimee/.made/spec`. The resulting generated package was a simple greeting CLI implemented as a Node.js + TypeScript package. (source: conversations/2026-05-21-made-profile-composition.md)
+
+The later discussion used this same `hi` example to sharpen the contract boundary between `shape.json` and `spec.md`. The example was updated to include a `shape.json` file plus a more explicit `spec.md` with invariants, example scenarios, and determinism assumptions. (source: conversations/2026-05-22-made-specifying-deterministic-tests.md)
 
 The conversation explicitly highlighted the small size of the platform-neutral spec, describing it as "2 lines (+ some metadata)". That compactness was treated as a meaningful demonstration of the leverage provided by the profile system. (source: conversations/2026-05-21-made-profile-composition.md)
 
@@ -46,7 +49,10 @@ at the outer `dist` folder via `publishConfig.directory`. (source: conversations
 The exercise still leaves open how much additional CLI behavior should be implied by the profile and how much should
 be stated directly in the spec, especially around arguments and user-facing behavior. (source: conversations/2026-05-21-made-profile-composition.md)
 
+It also remains unverified whether the strengthened prose structure will remain sufficient for deterministic generation in more complex examples, or whether future MADE iterations will need a more structured behavioral artifact. (source: conversations/2026-05-22-made-specifying-deterministic-tests.md)
+
 ## Related Pages
 
 - [MADE](./made.md)
 - [MADE Generation Pipeline](./made-generation-pipeline.md)
+- [MADE Specification Contracts](./made-specification-contracts.md)

@@ -18,6 +18,8 @@ Review MADE artifacts for drift, defects, and mismatches across the pipeline.
 Prioritize:
 
 - spec/profile/shape mismatches
+- cases where generated tests do not clearly cover stated invariants or example scenarios
+- cases where unit-level behavior not anchored to `shape.json` lacks clear traceability into plans, code, or tests
 - violations of constraints or invariants
 - missing traceability between plan and implementation
 - unresolved ownership or regeneration ambiguity

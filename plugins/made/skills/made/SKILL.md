@@ -34,6 +34,9 @@ for the requested task instead of scaffolding speculative files.
 - Specifications are the source of truth. Prefer changing `.made` artifacts over patching generated code directly.
 - Keep prose specifications focused on intent, constraints, invariants, and tests rather than implementation detail.
 - Treat `shape.json` files as architectural contracts. Plans and generated code must preserve them.
+- Treat `shape.json` as the preserved structural/type contract and `spec.md` as the preserved behavioral contract.
+- Preserve the contracts described by specs and profiles, but synthesize the implementation design unless those
+  artifacts explicitly constrain it.
 - Distinguish repository-owned source artifacts from generated outputs. Do not blur them.
 - If the user asks for a bug fix in generated code, first check whether the fix belongs in the relevant MADE spec,
   shape, or profile.
